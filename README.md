@@ -1,40 +1,24 @@
-# SalaLivre
+# EventUni
 
-Aplicacao web para cadastrar espacos e equipamentos e gerenciar reservas com Node.js, Express, SQLite e padrao MVC.
+Aplicacao web para gerenciar eventos academicos e inscricoes de participantes em arquitetura MVC.
 
-## Autora
+## Tecnologias
 
-* **Nome:** Adriana de Sousa Viana
-* **Matricula:** 2024006540
-* **Curso:** Sistemas de Informacao / IEG
+* Node.js e Express
+* SQLite com chave estrangeira
+* HTML5, CSS3 e JavaScript no navegador
 
-## Funcionalidades
-
-* Cadastro de itens com categoria, capacidade e localizacao.
-* Listagem dos itens disponiveis e das reservas registradas.
-* Criacao de novas reservas vinculadas a um item, informando solicitante, matricula, data de uso e turno.
-* Atualizacao do status da reserva entre `confirmada` e `cancelada`, alem da exclusao de registros.
-
-## Estrutura do Projeto (MVC)
-
-* `src/config.js`: leitura de variaveis de ambiente e definicao da porta e do caminho do banco SQLite.
-* `src/app.js`: inicializacao do servidor Express, middlewares JSON, arquivos estaticos e rotas da API.
-* `src/models/espacoModel.js` e `src/models/reservaModel.js`: criacao das tabelas, chave estrangeira e operacoes SQL no SQLite.
-* `src/controllers/espacoController.js` e `src/controllers/reservaController.js`: validacao de dados e tratamento de requisicoes e respostas HTTP.
-* `src/routes/espacoRoutes.js` e `src/routes/reservaRoutes.js`: mapeamento dos endpoints `/api/espacos` e `/api/reservas`.
-* `public/index.html`, `public/style.css` e `public/app.js`: interface web e comunicacao assincrona com o back-end.
-
-## Como Executar
+## Como Instalar e Executar
 
 1. Instale as dependencias:
 
 npm install
 
-2. Crie o arquivo `.env` a partir do `.env.example` (opcional, o projeto possui valores padrao):
+2. Crie o arquivo `.env` a partir do `.env.example`:
 
 cp .env.example .env
 
-3. Inicie a aplicacao:
+3. Inicie o servidor:
 
 npm start
 
@@ -46,9 +30,16 @@ http://localhost:3000
 
 | Metodo | Rota | Descricao |
 | :--- | :--- | :--- |
-| `GET` | `/api/espacos` | Lista os itens cadastrados |
-| `POST` | `/api/espacos` | Cadastra um novo item |
-| `GET` | `/api/reservas` | Lista as reservas com dados do item vinculado |
-| `POST` | `/api/reservas` | Registra uma nova reserva |
-| `PATCH` | `/api/reservas/:id/status` | Altera o status da reserva (`confirmada` ou `cancelada`) |
-| `DELETE` | `/api/reservas/:id` | Remove uma reserva pelo ID |
+| `GET` | `/api/eventos` | Lista eventos com vagas restantes |
+| `GET` | `/api/eventos/:id` | Consulta um evento pelo ID |
+| `POST` | `/api/eventos` | Cria um novo evento |
+| `PUT` | `/api/eventos/:id` | Atualiza todos os dados de um evento |
+| `DELETE` | `/api/eventos/:id` | Exclui um evento e suas inscricoes |
+| `GET` | `/api/eventos/:id/inscricoes` | Lista os inscritos de um evento |
+| `POST` | `/api/eventos/:id/inscricoes` | Registra inscricao em um evento |
+| `DELETE` | `/api/inscricoes/:id` | Cancela uma inscricao |
+| `GET` | `/api/saude` | Retorna o estado do servico |
+
+## Decisoes
+
+A separacao em camadas MVC isola consultas SQL nos models, regras de negocio nos controllers e endpoints nas rotas. As tabelas relacionais no SQLite usam chave estrangeira e consultas parametrizadas para impedir injecao SQL. As validacoes de capacidade, e-mail repetido no mesmo evento e reducao de vagas abaixo dos inscritos sao feitas no back-end com codigos HTTP apropriados. No front-end, erros de rede ou de API aparecem em aviso na tela e os textos informados pelo usuario sao inseridos com `textContent`.
