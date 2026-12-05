@@ -3,101 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SalaLivre — Reserva de Salas e Equipamentos</title>
+  <title>EventUni - Eventos e Inscricoes</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topo">
+  <header class="topo-pagina">
     <div class="container">
-      <span class="etiqueta">Agenda de Salas e Itens</span>
-      <h1>SalaLivre</h1>
+      <h1>EventUni</h1>
     </div>
   </header>
 
-  <main class="container grade">
-    <section class="painel">
-      <h2>Novo Espaco ou Equipamento</h2>
-      <form id="form-espaco" class="formulario">
-        <label>
-          Nome do item
-          <input type="text" name="nome" placeholder="Ex.: Sala Multimidia 02" required />
-        </label>
-        <label>
-          Categoria
-          <select name="categoria">
-            <option value="Sala">Sala</option>
-            <option value="Laboratorio">Laboratorio</option>
-            <option value="Equipamento">Equipamento</option>
-          </select>
-        </label>
-        <label>
-          Capacidade / Quantidade
-          <input type="number" name="capacidade" min="1" value="1" required />
-        </label>
-        <label>
-          Localizacao
-          <input type="text" name="localizacao" placeholder="Ex.: Predio Central - 1o andar" required />
-        </label>
-        <button type="submit" class="btn primario">Cadastrar Item</button>
-      </form>
+  <main class="container principal">
+    <div id="banner-erro" class="banner-erro oculto" role="alert"></div>
+
+    <section class="grade-formularios">
+      <section class="caixa">
+        <h2 id="titulo-form">Cadastrar Evento</h2>
+        <form id="form-evento" novalidate>
+          <input type="hidden" id="id-edicao" />
+
+          <label for="titulo">Titulo</label>
+          <input id="titulo" name="titulo" type="text" minlength="3" required />
+
+          <label for="descricao">Descricao</label>
+          <textarea id="descricao" name="descricao" rows="3"></textarea>
+
+          <label for="data">Data</label>
+          <input id="data" name="data" type="date" required />
+
+          <label for="local">Local</label>
+          <input id="local" name="local" type="text" required />
+
+          <label for="vagas">Vagas</label>
+          <input id="vagas" name="vagas" type="number" min="1" step="1" required />
+
+          <div class="linha-botoes">
+            <button type="submit" id="btn-submit-evento" class="btn btn-azul">Salvar Evento</button>
+            <button type="button" id="btn-cancelar" class="btn btn-cinza oculto">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="caixa">
+        <h2>Inscrever Participante</h2>
+        <form id="form-inscricao" novalidate>
+          <label for="select-evento">Evento</label>
+          <select id="select-evento" name="eventoId" required></select>
+
+          <label for="nome-participante">Nome</label>
+          <input id="nome-participante" name="nome" type="text" required />
+
+          <label for="email-participante">E-mail</label>
+          <input id="email-participante" name="email" type="email" required />
+
+          <button type="submit" id="btn-enviar-inscricao" class="btn btn-verde">Inscrever</button>
+        </form>
+      </section>
     </section>
 
-    <section class="painel">
-      <h2>Registrar Reserva</h2>
-      <form id="form-reserva" class="formulario">
-        <label>
-          Espaco ou equipamento
-          <select name="espaco_id" id="select-espaco" required></select>
-        </label>
-        <label>
-          Solicitante
-          <input type="text" name="solicitante" value="Adriana de Sousa Viana" required />
-        </label>
-        <label>
-          Matricula
-          <input type="text" name="matricula" value="2024006540" required />
-        </label>
-        <label>
-          Data de uso
-          <input type="date" name="data_uso" required />
-        </label>
-        <label>
-          Turno
-          <select name="turno">
-            <option value="Manha">Manha</option>
-            <option value="Tarde">Tarde</option>
-            <option value="Noite">Noite</option>
-          </select>
-        </label>
-        <button type="submit" class="btn destaque">Confirmar Reserva</button>
-      </form>
+    <section class="caixa bloco-separado">
+      <h2>Eventos Cadastrados</h2>
+      <div id="lista-eventos" class="grade-eventos"></div>
+    </section>
+
+    <section class="caixa bloco-separado">
+      <div class="barra-inscritos">
+        <h2>Inscritos do Evento</h2>
+        <label for="select-lista-inscritos">Evento:</label>
+        <select id="select-lista-inscritos"></select>
+      </div>
+      <div class="envoltorio-tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Participante</th>
+              <th>E-mail</th>
+              <th>Acao</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-inscritos"></tbody>
+        </table>
+      </div>
     </section>
   </main>
-
-  <section class="container painel espaco-topo">
-    <h2>Itens Disponiveis</h2>
-    <div id="lista-espacos" class="cartoes"></div>
-  </section>
-
-  <section class="container painel espaco-topo">
-    <h2>Reservas Registradas</h2>
-    <div class="tabela-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Solicitante</th>
-            <th>Matricula</th>
-            <th>Data</th>
-            <th>Turno</th>
-            <th>Status</th>
-            <th>Acoes</th>
-          </tr>
-        </thead>
-        <tbody id="corpo-reservas"></tbody>
-      </table>
-    </div>
-  </section>
 
   <script src="app.js"></script>
 </body>
