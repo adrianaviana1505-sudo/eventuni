@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalaLivre — Reserva de Salas e Equipamentos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <span class="etiqueta">Sistemas de Informacao / IEG</span>
+      <h1>SalaLivre</h1>
+      <p class="subtitulo">Controle de salas, laboratorios e equipamentos academicos</p>
+    </div>
+  </header>
+
+  <main class="container grade">
+    <section class="painel">
+      <h2>Novo Espaco ou Equipamento</h2>
+      <form id="form-espaco" class="formulario">
+        <label>
+          Nome do item
+          <input type="text" name="nome" placeholder="Ex.: Sala Multimidia 02" required />
+        </label>
+        <label>
+          Categoria
+          <select name="categoria">
+            <option value="Sala">Sala</option>
+            <option value="Laboratorio">Laboratorio</option>
+            <option value="Equipamento">Equipamento</option>
+          </select>
+        </label>
+        <label>
+          Capacidade / Quantidade
+          <input type="number" name="capacidade" min="1" value="1" required />
+        </label>
+        <label>
+          Localizacao
+          <input type="text" name="localizacao" placeholder="Ex.: Predio Central - 1o andar" required />
+        </label>
+        <button type="submit" class="btn primario">Cadastrar Item</button>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Registrar Reserva</h2>
+      <form id="form-reserva" class="formulario">
+        <label>
+          Espaco ou equipamento
+          <select name="espaco_id" id="select-espaco" required></select>
+        </label>
+        <label>
+          Solicitante
+          <input type="text" name="solicitante" value="Adriana de Sousa Viana" required />
+        </label>
+        <label>
+          Matricula
+          <input type="text" name="matricula" value="2024006540" required />
+        </label>
+        <label>
+          Data de uso
+          <input type="date" name="data_uso" required />
+        </label>
+        <label>
+          Turno
+          <select name="turno">
+            <option value="Manha">Manha</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+          </select>
+        </label>
+        <button type="submit" class="btn destaque">Confirmar Reserva</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="container painel espaco-topo">
+    <h2>Itens Disponiveis</h2>
+    <div id="lista-espacos" class="cartoes"></div>
+  </section>
+
+  <section class="container painel espaco-topo">
+    <h2>Reservas Registradas</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Solicitante</th>
+            <th>Matricula</th>
+            <th>Data</th>
+            <th>Turno</th>
+            <th>Status</th>
+            <th>Acoes</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-reservas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
