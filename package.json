@@ -1,7 +1,7 @@
 {
-  "name": "salalivre",
+  "name": "eventuni",
   "version": "1.0.0",
-  "description": "Sistema de reserva de salas e equipamentos academicos em arquitetura MVC",
+  "description": "Plataforma de inscricoes em eventos academicos com Node, Express e SQLite",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js"
