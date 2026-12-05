@@ -1,0 +1,180 @@
+:root {
+  --fundo: #f1f5f9;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --mutado: #475569;
+  --primaria: #0f766e;
+  --primaria-hover: #115e59;
+  --destaque: #b45309;
+  --borda: #cbd5e1;
+  --cancelada: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.topo {
+  background: linear-gradient(120deg, #134e4a, #0f766e);
+  color: #ffffff;
+  padding: 28px 16px;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.topo h1 {
+  margin: 10px 0 6px;
+  font-size: 1.9rem;
+}
+
+.subtitulo {
+  margin: 0;
+  opacity: 0.92;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.espaco-topo {
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.painel {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.painel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 9px 11px;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  font-size: 0.95rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.primaria {
+  background: var(--primaria);
+}
+
+.primaria:hover {
+  background: var(--primaria-hover);
+}
+
+.destaque {
+  background: var(--destaque);
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.cartao {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.cartao strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cartao span {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--mutado);
+}
+
+.tabela-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+
+.acao-btn {
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.btn-alternar {
+  background: #e2e8f0;
+  color: var(--texto);
+}
+
+.btn-excluir {
+  background: #fee2e2;
+  color: var(--cancelada);
+}
