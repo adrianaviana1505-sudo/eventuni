@@ -1,7 +1,6 @@
 # SalaLivre
-# SalaLivre
 
-Sistema web para controle de salas, laboratorios e equipamentos academicos e registro de reservas, desenvolvido com Node.js, Express, SQLite e arquitetura MVC.
+Aplicacao web para cadastrar espacos e equipamentos e gerenciar reservas com Node.js, Express, SQLite e padrao MVC.
 
 ## Autora
 
@@ -11,9 +10,9 @@ Sistema web para controle de salas, laboratorios e equipamentos academicos e reg
 
 ## Funcionalidades
 
-* Cadastro de salas, laboratorios e equipamentos com categoria, capacidade e localizacao.
+* Cadastro de itens com categoria, capacidade e localizacao.
 * Listagem dos itens disponiveis e das reservas registradas.
-* Criacao de novas reservas vinculadas a um espaco ou equipamento, informando solicitante, matricula, data de uso e turno.
+* Criacao de novas reservas vinculadas a um item, informando solicitante, matricula, data de uso e turno.
 * Atualizacao do status da reserva entre `confirmada` e `cancelada`, alem da exclusao de registros.
 
 ## Estrutura do Projeto (MVC)
@@ -47,9 +46,9 @@ http://localhost:3000
 
 | Metodo | Rota | Descricao |
 | :--- | :--- | :--- |
-| `GET` | `/api/espacos` | Lista salas, laboratorios e equipamentos cadastrados |
-| `POST` | `/api/espacos` | Cadastra um novo espaco ou equipamento |
-| `GET` | `/api/reservas` | Lista as reservas com dados do espaco vinculado |
+| `GET` | `/api/espacos` | Lista os itens cadastrados |
+| `POST` | `/api/espacos` | Cadastra um novo item |
+| `GET` | `/api/reservas` | Lista as reservas com dados do item vinculado |
 | `POST` | `/api/reservas` | Registra uma nova reserva |
 | `PATCH` | `/api/reservas/:id/status` | Altera o status da reserva (`confirmada` ou `cancelada`) |
 | `DELETE` | `/api/reservas/:id` | Remove uma reserva pelo ID |
